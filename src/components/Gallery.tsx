@@ -4,45 +4,55 @@ import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/compone
 import { useTranslation } from "react-i18next";
 
 // --- 2026 ---
-import img29 from "@/assets/paintings/29-roe-pair-at-brook-70x50-2026.jpg";
-import img28 from "@/assets/paintings/28-titus-40x40-2026.jpg";
-import img26 from "@/assets/paintings/26-owl-40x40-2026.jpg";
-import img27 from "@/assets/paintings/27-duck-family-50x40-2026.jpg";
+import img29 from "@/assets/paintings/29-roe-pair-at-brook-70x50-2026.webp";
+import img28 from "@/assets/paintings/28-titus-40x40-2026.webp";
+import img26 from "@/assets/paintings/26-owl-40x40-2026.webp";
+import img27 from "@/assets/paintings/27-duck-family-50x40-2026.webp";
 
 // --- 2025 ---
-import img25 from "@/assets/paintings/25-house-50x40-2025.jpg";
-import img24 from "@/assets/paintings/24-night-camp-40x30-2025.jpg";
-import img23 from "@/assets/paintings/23-strawberry-still-life-70x50-2025.jpg";
+import img25 from "@/assets/paintings/25-house-50x40-2025.webp";
+import img24 from "@/assets/paintings/24-night-camp-40x30-2025.webp";
+import img23 from "@/assets/paintings/23-strawberry-still-life-70x50-2025.webp";
 
 // --- 2023 ---
-import img22 from "@/assets/paintings/22-cabin-80x120-2023.jpg";
-import img21 from "@/assets/paintings/21-lighthouse-100x70-2023.jpg";
+import img22 from "@/assets/paintings/22-cabin-80x120-2023.webp";
+import img21 from "@/assets/paintings/21-lighthouse-100x70-2023.webp";
 
 // --- 2022 ---
-import img20 from "@/assets/paintings/20-great-tit-40x30-2022.jpg";
-import img19 from "@/assets/paintings/19-road-in-sunset-30x40-2022.jpg";
-import img18 from "@/assets/paintings/18-wrangler-50x70-2022.jpg";
-import img17 from "@/assets/paintings/17-lavender-lady-100x70-2022.png";
+import img20 from "@/assets/paintings/20-great-tit-40x30-2022.webp";
+import img19 from "@/assets/paintings/19-road-in-sunset-30x40-2022.webp";
+import img18 from "@/assets/paintings/18-wrangler-50x70-2022.webp";
+import img17 from "@/assets/paintings/17-lavender-lady-100x70-2022.webp";
 
 // --- 2021 ---
-import img16 from "@/assets/paintings/16-red-sea-30x40-2021.jpg";
-import img15 from "@/assets/paintings/15-ram-30x40-2021.jpg";
-import img14 from "@/assets/paintings/14-mountain-stream-30x40-2021.jpg";
-import img13 from "@/assets/paintings/13-campfire-30x40-2021.jpg";
-import img12 from "@/assets/paintings/12-duck-pond-40x30-2021.jpg";
-import img11 from "@/assets/paintings/11-forest-path-40x30-2021.jpg";
-import img10 from "@/assets/paintings/10-roe-buck-70x50-2021.jpg";
-import img09 from "@/assets/paintings/09-butterfly-24x30-2021.jpg";
-import img08 from "@/assets/paintings/08-ancient-tree-30x40-2021.jpg";
-import img07 from "@/assets/paintings/07-river-24x30-2021.jpg";
-import img06 from "@/assets/paintings/06-landscape-30x40-2021.jpg";
-import img05 from "@/assets/paintings/05-roe-buck-70x50-2021.jpg";
+import img16 from "@/assets/paintings/16-red-sea-30x40-2021.webp";
+import img15 from "@/assets/paintings/15-ram-30x40-2021.webp";
+import img14 from "@/assets/paintings/14-mountain-stream-30x40-2021.webp";
+import img13 from "@/assets/paintings/13-campfire-30x40-2021.webp";
+import img12 from "@/assets/paintings/12-duck-pond-40x30-2021.webp";
+import img11 from "@/assets/paintings/11-forest-path-40x30-2021.webp";
+import img10 from "@/assets/paintings/10-roe-buck-70x50-2021.webp";
+import img09 from "@/assets/paintings/09-butterfly-24x30-2021.webp";
+import img08 from "@/assets/paintings/08-ancient-tree-30x40-2021.webp";
+import img07 from "@/assets/paintings/07-river-24x30-2021.webp";
+import img06 from "@/assets/paintings/06-landscape-30x40-2021.webp";
+import img05 from "@/assets/paintings/05-roe-buck-70x50-2021.webp";
 
 // --- 2020 ---
-import img04 from "@/assets/paintings/04-windmill-100x70-2020.jpg";
-import img03 from "@/assets/paintings/03-mountain-lake-40x30-2020.jpg";
-import img02 from "@/assets/paintings/02-wine-and-pepper-still-life-100x70-2020.jpg";
-import img01 from "@/assets/paintings/01-aper-tief-30x40-2020.jpg";
+import img04 from "@/assets/paintings/04-windmill-100x70-2020.webp";
+import img03 from "@/assets/paintings/03-mountain-lake-40x30-2020.webp";
+import img02 from "@/assets/paintings/02-wine-and-pepper-still-life-100x70-2020.webp";
+import img01 from "@/assets/paintings/01-aper-tief-30x40-2020.webp";
+
+// Small copies for the grid, keyed by painting number ("29"); the imports above are the dialog size.
+const thumbs = Object.fromEntries(
+  Object.entries(
+    import.meta.glob<string>("../assets/paintings/thumbs/*.webp", {
+      eager: true,
+      import: "default",
+    }),
+  ).map(([path, url]) => [path.split("/").pop()!.slice(0, 2), url]),
+);
 
 type Work = {
   src: string;
@@ -294,7 +304,7 @@ function Piece({
       >
         <div className="relative overflow-hidden bg-muted aspect-square transition-all duration-500 group-hover:shadow-[0_30px_80px_-20px_rgba(20,15,10,0.25)]">
           <img
-            src={work.src}
+            src={thumbs[work.no.slice(-2)] ?? work.src}
             alt={t(work.titleKey)}
             loading="lazy"
             width={1024}

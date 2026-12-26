@@ -16,7 +16,7 @@
 │   ├── lib/              # cn() utility, useDocumentMeta hook
 │   ├── hooks/            # useIsMobile()
 │   ├── i18n/             # i18next config + translations (de/en/es)
-│   └── assets/           # artist/ photos, paintings/ JPG files
+│   └── assets/           # artist/ photos, paintings/ WebP files
 ├── .github/workflows/    # CI: deploy to Pages on main push
 └── dist/                 # Build output — gitignored
 
@@ -27,7 +27,7 @@
 | Task | File(s) |
 |------|---------|
 | **Add a route** | `src/routes/` — call `createFileRoute("/path")`, wrap in `<PageShell>` |
-| **Add a painting** | `src/components/Gallery.tsx` — import image, add to `works[]` array + `rows[]` layout |
+| **Add a painting** | `./scripts/web-images.py <original>`, then `src/components/Gallery.tsx` — import image, add to `works[]` array + `rows[]` layout |
 | **Change nav** | `src/components/SiteNav.tsx` — edit `links[]` array |
 | **Add translations** | `src/i18n/locales/{en,de,es}/translation.json` |
 | **Change colors** | `src/styles.css` — `:root` / `.dark` oklch variables + `@theme inline` block |
@@ -46,7 +46,7 @@
 - **Metadata**: Every route calls `useDocumentMeta({ title, description })`
 - **Animations**: PageShell has `initial/animate` fade-up; scroll animations use `whileInView` + `viewport={{ once: true }}`
 - **i18n keys**: Dot-path convention (`home.title`, `paintings.river`, `nav.work`)
-- **Gallery image naming**: `{id}-{slug}-{width}x{height}-{year}.jpg`
+- **Gallery image naming**: `{id}-{slug}-{width}x{height}-{year}.webp`, plus the same name in `thumbs/`; never commit full-size originals
 - **404 handling**: Build copies `index.html` → `404.html` for GitHub Pages SPA routing
 
 ## ANTI-PATTERNS (THIS PROJECT)
